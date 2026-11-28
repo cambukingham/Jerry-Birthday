@@ -1,8 +1,8 @@
 # Jerry-Birthday
-HAPPY BIRTHDAY JERRY! this will be the github code for the LED matrix display if you want to play around with the settings in more detail. I set up a webserver to make things easier for uploading certain images and stuff, so you won't have to worry too much
+HAPPY BIRTHDAY JERRY! this will be the github code for the LED matrix display if you want to play around with the settings in more detail. I set up a webserver to make things easier for uploading certain images and stuff, so you won't have to worry too much. If something breaks or blows up just let me know. Also Lmk if you wanna enhance the capabilities of this later on, because I've thought of using an IMU and implementing some type of fluid dynamics simulation but the esp32's compute power may constrain it. Maybe with low particle counts or something but ANWAYS, enjoy!
 
 (just so you know, everything after this is most DEFINITELY clauded)
-# ⚽ 
+# Alright, lets bounce⚽ 
 
 **A personalised, phone-controlled LED stadium.**
 
