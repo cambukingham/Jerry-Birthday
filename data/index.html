@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+
+  <title>PixelPitch</title>
+
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">⚽</div>
+        <div>
+          <h1>PIXELPITCH</h1>
+          <p>YOUR PERSONAL LED STADIUM</p>
+        </div>
+      </div>
+
+      <div class="connection">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="connectionStatus">CONNECTING</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">LIVE DEVICE</span>
+          <h2>Your display</h2>
+        </div>
+
+        <span class="resolution">64 × 32 PIXELS</span>
+      </div>
+
+      <div class="display-card">
+        <div class="screen">
+          <div class="screen-label">PIXELPITCH DISPLAY</div>
+          <div class="screen-icon">⚽</div>
+          <div class="screen-caption">CONNECTED TO YOUR STADIUM</div>
+        </div>
+      </div>
+
+      <p class="hint">
+        Your physical LED matrix updates when you select an animation.
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">LIBRARY</span>
+          <h2>Animations</h2>
+        </div>
+      </div>
+
+      <div class="animation-grid">
+
+        <button class="animation-card active"
+                data-animation="birthday">
+          <span class="animation-icon">🎂</span>
+          <span class="animation-name">Birthday</span>
+          <span class="animation-description">Special celebration</span>
+        </button>
+
+        <button class="animation-card"
+                data-animation="soccer">
+          <span class="animation-icon">⚽</span>
+          <span class="animation-name">Soccer</span>
+          <span class="animation-description">Bouncing football</span>
+        </button>
+
+        <button class="animation-card"
+                data-animation="goal">
+          <span class="animation-icon">🏆</span>
+          <span class="animation-name">GOAL!</span>
+          <span class="animation-description">Goal celebration</span>
+        </button>
+
+        <button class="animation-card"
+                data-animation="image">
+          <span class="animation-icon">🖼️</span>
+          <span class="animation-name">Custom image</span>
+          <span class="animation-description">Your own artwork</span>
+        </button>
+
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">SAVED ON DEVICE</span>
+          <h2>GIF library</h2>
+        </div>
+
+        <span class="resolution" id="gifCount">0 GIFS</span>
+      </div>
+
+      <div class="gif-library" id="gifList">
+        <p class="empty-state" id="gifEmpty">
+          No GIFs saved yet. Upload one below.
+        </p>
+      </div>
+
+      <div class="storage" id="storageInfo" hidden>
+        <div class="storage-bar"><div class="storage-fill" id="storageFill"></div></div>
+        <span class="storage-label" id="storageLabel"></span>
+      </div>
+
+      <button class="danger-button" id="deleteAllGifs">
+        DELETE ALL GIFS
+      </button>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">PERSONALIZATION</span>
+          <h2>Customize</h2>
+        </div>
+      </div>
+
+      <div class="control-card">
+
+        <div class="control-heading">
+          <label for="brightness">Display brightness</label>
+          <span id="brightnessValue">16%</span>
+        </div>
+
+        <input
+          type="range"
+          id="brightness"
+          min="0"
+          max="255"
+          value="40"
+        >
+
+        <div class="range-labels">
+          <span>DIM</span>
+          <span>BRIGHT</span>
+        </div>
+
+      </div>
+
+      <div class="control-card power-card">
+        <div>
+          <h3>Display power</h3>
+          <p>Turn your LED matrix on or off.</p>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" id="powerSwitch" checked>
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">YOUR CREATION</span>
+          <h2>Upload an image</h2>
+        </div>
+      </div>
+
+      <div class="upload-card">
+
+        <div class="upload-icon">📸</div>
+
+        <h3>Make it yours</h3>
+
+        <p>
+          Upload an image and we'll automatically resize
+          it to fit your 64 × 32 LED matrix.
+        </p>
+
+        <input
+          type="file"
+          id="imageInput"
+          accept="image/png,image/jpeg,image/webp"
+          hidden
+        >
+
+        <button class="primary-button" id="chooseImage">
+          CHOOSE IMAGE
+        </button>
+
+        <div id="imagePreviewContainer" hidden>
+          <canvas id="imagePreview"
+                  width="64"
+                  height="32"></canvas>
+
+          <button class="primary-button"
+                  id="uploadImage">
+            UPLOAD TO DISPLAY
+          </button>
+        </div>
+
+        <p id="uploadStatus" class="upload-status"></p>
+
+        <p class="file-note">
+          PNG, JPG or WEBP · Maximum 5 MB
+        </p>
+
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">MOTION</span>
+          <h2>Upload a GIF</h2>
+        </div>
+      </div>
+
+      <div class="upload-card">
+
+        <div class="upload-icon">🎞️</div>
+
+        <h3>Bring it to life</h3>
+
+        <p>
+          Upload an animated GIF. It is saved on the device and
+          scaled to fit your 64 × 32 LED matrix.
+        </p>
+
+        <input
+          type="file"
+          id="gifInput"
+          accept="image/gif"
+          hidden
+        >
+
+        <button class="primary-button" id="chooseGif">
+          CHOOSE GIF
+        </button>
+
+        <div id="gifPreviewContainer" hidden>
+          <div class="gif-preview-frame">
+            <img id="gifPreview" alt="GIF preview">
+          </div>
+
+          <p class="gif-meta" id="gifMeta"></p>
+
+          <button class="primary-button" id="uploadGif">
+            SAVE &amp; PLAY ON DISPLAY
+          </button>
+
+          <div class="progress" id="gifProgress" hidden>
+            <div class="progress-fill" id="gifProgressFill"></div>
+          </div>
+        </div>
+
+        <p id="gifUploadStatus" class="upload-status"></p>
+
+        <p class="file-note">
+          GIF only · Maximum 400 KB · Width up to 480 px · Smaller GIFs play more smoothly
+        </p>
+
+      </div>
+    </section>
+
+    <footer>
+      <span>PIXELPITCH</span>
+      <span>POWERED BY ESP32</span>
+    </footer>
+
+  </main>
+
+</body>
+</html> 
