@@ -364,6 +364,132 @@ input[type="range"] {
   margin-bottom: 0 !important;
 }
 
+/* ---------- Backgrounds ---------- */
+
+.bg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.bg-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 14px 10px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.bg-card:hover {
+  border-color: var(--green);
+  transform: translateY(-2px);
+}
+
+.bg-card.active {
+  border-color: var(--green);
+  background: #123324;
+}
+
+.bg-card .animation-name {
+  font-size: 13px;
+}
+
+.bg-card .animation-description {
+  font-size: 10px;
+}
+
+.gradient-preview {
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.preset-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+}
+
+.swatch {
+  flex: 0 0 auto;
+  min-width: 78px;
+  height: 40px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  color: white;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.swatch:hover {
+  transform: translateY(-2px);
+}
+
+.swatch.active {
+  border-color: var(--green);
+}
+
+.color-pickers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.color-pickers label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.color-pickers input[type="color"] {
+  width: 100%;
+  height: 40px;
+  padding: 2px;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.speed-heading {
+  margin-bottom: 12px;
+}
+
+#bgName,
+#bgSpeedValue {
+  color: var(--green);
+  font-weight: bold;
+}
+
+.bg-status {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 14px 0 0;
+}
+
+.bg-status.error {
+  color: var(--danger);
+}
+
 /* ---------- GIF library ---------- */
 
 .gif-library {
