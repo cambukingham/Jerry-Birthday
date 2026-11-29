@@ -91,6 +91,129 @@
           <span class="animation-description">Your own artwork</span>
         </button>
 
+        <button class="animation-card"
+                data-animation="pylon">
+          <span class="animation-icon">⚡</span>
+          <span class="animation-name">Pylon</span>
+          <span class="animation-description">Lattice tower, live current</span>
+        </button>
+
+        <button class="animation-card"
+                data-animation="towers">
+          <span class="animation-icon">🗼</span>
+          <span class="animation-name">Power line</span>
+          <span class="animation-description">Towers drifting past</span>
+        </button>
+
+        <button class="animation-card"
+                data-animation="phases">
+          <span class="animation-icon">〰️</span>
+          <span class="animation-name">3-Phase</span>
+          <span class="animation-description">Waves 120° apart</span>
+        </button>
+
+        <button class="animation-card"
+                data-animation="peru">
+          <span class="animation-icon">🇵🇪</span>
+          <span class="animation-name">Peru</span>
+          <span class="animation-description">Idle flag</span>
+        </button>
+
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">DYNAMIC SCENES</span>
+          <h2>Backgrounds</h2>
+        </div>
+
+        <span class="resolution">FULL SCREEN</span>
+      </div>
+
+      <div class="bg-grid" id="bgGrid">
+
+        <button class="bg-card" data-style="plasma">
+          <span class="animation-icon">🔮</span>
+          <span class="animation-name">Plasma</span>
+          <span class="animation-description">Liquid colour</span>
+        </button>
+
+        <button class="bg-card" data-style="waves">
+          <span class="animation-icon">🌊</span>
+          <span class="animation-name">Waves</span>
+          <span class="animation-description">Flowing bands</span>
+        </button>
+
+        <button class="bg-card" data-style="ripples">
+          <span class="animation-icon">💧</span>
+          <span class="animation-name">Ripples</span>
+          <span class="animation-description">Expanding rings</span>
+        </button>
+
+        <button class="bg-card" data-style="aurora">
+          <span class="animation-icon">🌌</span>
+          <span class="animation-name">Aurora</span>
+          <span class="animation-description">Glowing curtains</span>
+        </button>
+
+        <button class="bg-card" data-style="swirl">
+          <span class="animation-icon">🌀</span>
+          <span class="animation-name">Swirl</span>
+          <span class="animation-description">Spiral vortex</span>
+        </button>
+
+        <button class="bg-card" data-style="sweep">
+          <span class="animation-icon">🌈</span>
+          <span class="animation-name">Sweep</span>
+          <span class="animation-description">Rotating gradient</span>
+        </button>
+
+      </div>
+
+      <div class="control-card">
+
+        <div class="control-heading">
+          <span>Gradient</span>
+          <span id="bgName">CUSTOM</span>
+        </div>
+
+        <div class="gradient-preview" id="gradientPreview"></div>
+
+        <div class="preset-row" id="presetRow"></div>
+
+        <div class="color-pickers">
+          <label>
+            <span>COLOUR 1</span>
+            <input type="color" id="bgColor1" value="#ff5e3a">
+          </label>
+          <label>
+            <span>COLOUR 2</span>
+            <input type="color" id="bgColor2" value="#ff2a8a">
+          </label>
+          <label>
+            <span>COLOUR 3</span>
+            <input type="color" id="bgColor3" value="#5b2cff">
+          </label>
+        </div>
+
+        <div class="control-heading speed-heading">
+          <label for="bgSpeed">Animation speed</label>
+          <span id="bgSpeedValue">5</span>
+        </div>
+
+        <input type="range" id="bgSpeed" min="1" max="10" value="5">
+
+        <div class="range-labels">
+          <span>CALM</span>
+          <span>FAST</span>
+        </div>
+
+        <p id="bgStatus" class="bg-status">
+          Pick a style to show it on the display.
+        </p>
+
       </div>
     </section>
 
@@ -276,4 +399,4 @@
   </main>
 
 </body>
-</html> 
+</html>
