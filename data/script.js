@@ -61,6 +61,17 @@ async function updateStatus() {
 
         highlightActiveGif(data.mode === "gif" ? data.gif : "");
 
+        if (data.bg) {
+            if (!bgSynced) {
+                applyBackgroundToControls(data.bg);
+                bgSynced = true;
+            }
+
+            highlightBackground(
+                data.mode === "background" ? data.bg.style : ""
+            );
+        }
+
     } catch (error) {
         dot.classList.add("offline");
         label.textContent = "OFFLINE";
@@ -87,6 +98,7 @@ document.querySelectorAll(".animation-card").forEach(card => {
 
             card.classList.add("active");
             highlightActiveGif("");
+            highlightBackground("");
 
         } catch (error) {
             alert("Could not change animation: " + error.message);
@@ -461,6 +473,7 @@ async function playGif(name, button) {
             .forEach(c => c.classList.remove("active"));
 
         highlightActiveGif(name);
+        highlightBackground("");
 
     } catch (error) {
         alert("Could not play GIF: " + error.message);
@@ -805,6 +818,211 @@ uploadGifButton.addEventListener("click", async () => {
         uploadGifButton.textContent = "SAVE & PLAY ON DISPLAY";
     }
 });
+
+// ==========================================
+// BACKGROUNDS
+// ==========================================
+
+const BG_PRESETS = [
+    { name: "Sunset",   colors: ["#ff5e3a", "#ff2a8a", "#5b2cff"] },
+    { name: "Ocean",    colors: ["#00c6ff", "#0072ff", "#00ffd0"] },
+    { name: "Neon",     colors: ["#ff00e5", "#00e5ff", "#7a00ff"] },
+    { name: "Electric", colors: ["#facc15", "#22d3ee", "#1d4ed8"] },
+    { name: "Forest",   colors: ["#22c55e", "#065f46", "#a3e635"] },
+    { name: "Fire",     colors: ["#ff3b00", "#ffb300", "#7a0000"] },
+    { name: "Ice",      colors: ["#e0f7ff", "#38bdf8", "#6366f1"] },
+    { name: "Peru",     colors: ["#d91023", "#ffffff", "#d91023"] }
+];
+
+const bgState = {
+    style: "plasma",
+    colors: ["#ff5e3a", "#ff2a8a", "#5b2cff"],
+    speed: 5
+};
+
+const bgInputs = [
+    document.getElementById("bgColor1"),
+    document.getElementById("bgColor2"),
+    document.getElementById("bgColor3")
+];
+
+const bgSpeedInput = document.getElementById("bgSpeed");
+const bgSpeedValue = document.getElementById("bgSpeedValue");
+const bgNameLabel = document.getElementById("bgName");
+const bgStatus = document.getElementById("bgStatus");
+const gradientPreview = document.getElementById("gradientPreview");
+const presetRow = document.getElementById("presetRow");
+
+let bgSynced = false;      // controls copied from the device once
+let bgActive = false;      // a background is currently showing on the display
+let bgTimer = null;
+let bgSending = false;
+let bgPending = false;
+
+function setBgStatus(message, isError = false) {
+    bgStatus.textContent = message;
+    bgStatus.classList.toggle("error", isError);
+}
+
+// Matches the firmware palette: colour 1 -> 2 -> 3 -> back to 1
+function updateGradientPreview() {
+    const [a, b, c] = bgState.colors;
+    gradientPreview.style.background =
+        `linear-gradient(90deg, ${a}, ${b}, ${c}, ${a})`;
+}
+
+function findPresetName() {
+    const current = bgState.colors.join(",").toLowerCase();
+
+    const match = BG_PRESETS.find(
+        preset => preset.colors.join(",").toLowerCase() === current
+    );
+
+    return match ? match.name : "";
+}
+
+function refreshGradientUi() {
+    updateGradientPreview();
+
+    const presetName = findPresetName();
+    bgNameLabel.textContent = presetName ? presetName.toUpperCase() : "CUSTOM";
+
+    presetRow.querySelectorAll(".swatch").forEach(swatch => {
+        swatch.classList.toggle("active", swatch.dataset.name === presetName);
+    });
+}
+
+function highlightBackground(style) {
+    bgActive = style !== "";
+
+    document.querySelectorAll(".bg-card").forEach(card => {
+        card.classList.toggle("active", card.dataset.style === style);
+    });
+}
+
+function applyBackgroundToControls(bg) {
+    bgState.style = bg.style;
+    bgState.colors = bg.colors.map(color => "#" + color);
+    bgState.speed = bg.speed;
+
+    bgInputs.forEach((input, i) => {
+        input.value = bgState.colors[i];
+    });
+
+    bgSpeedInput.value = bgState.speed;
+    bgSpeedValue.textContent = bgState.speed;
+
+    refreshGradientUi();
+}
+
+// Debounced so dragging a colour or slider doesn't flood the ESP32
+function scheduleBackgroundApply(delay = 250) {
+    clearTimeout(bgTimer);
+    bgTimer = setTimeout(sendBackground, delay);
+}
+
+async function sendBackground() {
+
+    if (bgSending) {
+        bgPending = true;
+        return;
+    }
+
+    bgSending = true;
+
+    try {
+        await apiPost("/api/background", {
+            style: bgState.style,
+            c1: bgState.colors[0].slice(1),
+            c2: bgState.colors[1].slice(1),
+            c3: bgState.colors[2].slice(1),
+            speed: bgState.speed
+        });
+
+        highlightBackground(bgState.style);
+
+        document.querySelectorAll(".animation-card")
+            .forEach(c => c.classList.remove("active"));
+
+        highlightActiveGif("");
+        setBgStatus("");
+
+    } catch (error) {
+        setBgStatus("Could not update background: " + error.message, true);
+
+    } finally {
+        bgSending = false;
+
+        if (bgPending) {
+            bgPending = false;
+            sendBackground();
+        }
+    }
+}
+
+// Colour and speed edits go live only while a background is showing
+function settingsChanged() {
+    refreshGradientUi();
+
+    if (bgActive) {
+        scheduleBackgroundApply();
+    } else {
+        setBgStatus("Pick a style to show these colours on the display.");
+    }
+}
+
+// Presets
+BG_PRESETS.forEach(preset => {
+
+    const swatch = document.createElement("button");
+
+    swatch.className = "swatch";
+    swatch.dataset.name = preset.name;
+    swatch.textContent = preset.name.toUpperCase();
+
+    const [a, b, c] = preset.colors;
+    swatch.style.background =
+        `linear-gradient(90deg, ${a}, ${b}, ${c})`;
+
+    swatch.addEventListener("click", () => {
+        bgState.colors = preset.colors.slice();
+
+        bgInputs.forEach((input, i) => {
+            input.value = bgState.colors[i];
+        });
+
+        settingsChanged();
+    });
+
+    presetRow.appendChild(swatch);
+});
+
+// Colour pickers
+bgInputs.forEach((input, i) => {
+    input.addEventListener("input", () => {
+        bgState.colors[i] = input.value;
+        settingsChanged();
+    });
+});
+
+// Speed
+bgSpeedInput.addEventListener("input", () => {
+    bgState.speed = parseInt(bgSpeedInput.value, 10);
+    bgSpeedValue.textContent = bgState.speed;
+    settingsChanged();
+});
+
+// Style cards
+document.querySelectorAll(".bg-card").forEach(card => {
+    card.addEventListener("click", () => {
+        bgState.style = card.dataset.style;
+
+        clearTimeout(bgTimer);
+        sendBackground();
+    });
+});
+
+refreshGradientUi();
 
 // ==========================================
 // INITIALIZATION
